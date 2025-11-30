@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-animation" id="petal-container">
+
+   
+  <header>
+  <div class="logo">Maya</div>
+
+  <div class="header-nav"> <!-- обёртка для удобства -->
+    <nav>
+      <a href="#">ABOUT</a>
+      <a href="#">SCKILS</a>
+      <a href="#">PORTFOLIO</a>
+    </nav>
+    <button class="download-cv">DOWNLOAD CV</button>
+  </div>
+
+  <button class="burger-menu" aria-label="Меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+  
+    <main>
+        <section class="baner">
+            <h1 class="text1">A WEB DESIGNER</h1>
+            <h1 class="text2">& WEB DEVELOPER</h1>
+            <img src="img/image 19.png" alt="">
+            <p>Hello I’m <br>Maya </p>
+
+       
+           
+        </section>
+
+        <section class="skills">
+              
+            <div class="textCentr">
+                 <h1 class="texts">WHAT CAN I DO</h1>
+            <p class="texts">skills</p>
+            </div>
+           
+            <div class="container-cards">
+              
+     
+                <div class="progress-card">
+                    <h2>HTML</h2>
+                    <div class="progress-line">
+                        <div class="slider"></div>
+                    </div>
+                    <div class="percentage">85%</div>
+                </div> 
+                
+                <div class="progress-card">
+                    <h2>CSS</h2>
+                    <div class="progress-line">
+                        <div class="slider"></div>
+                    </div>
+                    <div class="percentage">85%</div>
+                </div> 
+
+                <div class="progress-card">
+                    <h2>JAVASCRIPT</h2>
+                    <div class="progress-line">
+                        <div class="slider"></div>
+                    </div>
+                    <div class="percentage">85%</div>
+                </div> 
+            </div>
+
+          
+        </section>
+
+        <section class="project">
+            <h1 >MY LATEST PROJECTS</h1>
+            <p >PORTFOLIO</p>
+            <img  class="redFlow" src="img/redFlow.png" alt="" width="250">
+            <img src="img/imgeFox.png" alt="" width="770" height="460">
+
+                        <!-- Бесконечная линия с текстом -->
+            <div class="marquee-line">
+            <div class="marquee-content">
+                <span>web design •</span>
+                <span>web design •</span>
+                <span>web design •</span>
+                <span>web design •</span>
+                <span>web design •</span>
+                <span>web design •</span>
+                <span>web design •</span>
+                <span>web design •</span>
+            </div>
+            </div>
+        </section>
+
+        <section class="contacts">
+            
+            <h1>LET’S TALK ABOUT YOUR PROJECT</h1>
+            <h3>CONTACT US</h3>
+            <img class="blumen"  src="img/redFlow.png" alt="" width="250">
+            <div class="container-contact">
+                <div class="contacts-info">
+                        <p>TG</p>
+                        <p class="te">@maykawqq228</p>
+                </div>
+              <img src="img/stelka.png" alt="" width="300">
+             <div class="contacts-img">
+                 <p>More Portfolio</p>
+              <img src="img/qqar.png" alt="">
+             </div>
+               
+            </div>
+
+           
+           
+        </section>
+
+     <div class="flower-img">
+        <img src="img/flower.png" alt="">
+        <img class="floww" src="img/flower.png" alt="">
+     </div>
+    
+   
+
+    </main>
+
+      <footer class="footer">
+        <h2>Учусь, пробую, создаю. <br>
+       Этот сайт — часть моего пути</h2>
+       <h2>Maykawqq</h2>
+     </footer>
+</div>
+
+
+
+<script>
+     const container = document.getElementById('petal-container');
+    const petalCount = 30; // Можно увеличить для гуще эффекта
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      // Случайная задержка и позиция по горизонтали
+      const delay = Math.random() * 15; // до 15 сек задержки
+      const left = Math.random() * 100; // 0%–100%
+      petal.style.left = `${left}%`;
+      petal.style.animationDelay = `${delay}s`;
+      // Случайный размер (6–18px)
+      const size = 6 + Math.random() * 12;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size}px`;
+      // Случайная длительность падения (6–14 сек)
+      const duration = 6+ Math.random() * 8;
+      petal.style.animationDuration = `${duration}s`;
+      container.appendChild(petal);
+    }
+  // Функция проверки видимости секций
+  function checkScroll() {
+    // Все секции, которые содержат текст и должны анимироваться
+    const sections = document.querySelectorAll('main > section');
+
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      // Считаем секцию "видимой", если её верхняя часть в пределах 80% экрана
+      const isVisible = rect.top < window.innerHeight * 0.85 && rect.bottom > 0;
+
+      if (isVisible && !section.classList.contains('in-view')) {
+        section.classList.add('in-view');
+      }
+    });
+  }
+
+  // Запускаем при загрузке и скролле
+  window.addEventListener('load', checkScroll);
+  window.addEventListener('scroll', checkScroll);
+  // На случай, если страница уже прокручена при загрузке
+  setTimeout(checkScroll, 100);
+
+
+  
+  document.addEventListener('DOMContentLoaded', function () {
+    const burger = document.querySelector('.burger-menu');
+    const headerNav = document.querySelector('.header-nav');
+
+    if (burger && headerNav) {
+      burger.addEventListener('click', function () {
+        // Переключаем классы для анимации и видимости
+        burger.classList.toggle('active');
+        headerNav.classList.toggle('active');
+      });
+    }
+  });
+
+</script>
+
+
+</body>
+</html>
+
+
